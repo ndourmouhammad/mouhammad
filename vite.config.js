@@ -7,6 +7,10 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
     base: `/${env.VITE_REPO_NAME}/`,
+      build: {
+    outDir: 'dist',
+    assetsDir: 'assets',
+  },
     plugins: [react(), tailwindcss()],
     server: {
       open: true,

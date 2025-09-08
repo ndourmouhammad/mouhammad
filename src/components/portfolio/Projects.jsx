@@ -23,6 +23,12 @@ const Projects = ({ data }) => {
         >
           {data?.description}
         </p>
+        <p
+          style={{ lineHeight: "20px", letterSpacing: "0%" }}
+          className="text-gray-600 text-xs xxs:text-[14px] text-wrap flex-grow"
+        >
+          <span className="text-gray-900 font-semibold">Technologies and Tools</span> : {data?.technos}
+        </p>
         <a
           href={data?.link}
           target="_blank"
