@@ -1,4 +1,4 @@
-import person from "../../assets/images/profil.png";
+import person from "../../assets/images/mouha.png";
 import "./introduction.css";
 import InformationSummary from "./InformationSummary";
 
@@ -44,7 +44,7 @@ const Introduction = () => {
           <p className="text-center lg:text-start">
             <a
               className="btn-primary btn btn-xs xxs:btn-lg text-white"
-              href="mailto:example@gmail.com"
+              href="mailto:ndourmouhammad15@gmail.com"
             >
               Say Hello!
             </a>
