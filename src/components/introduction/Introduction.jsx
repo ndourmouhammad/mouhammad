@@ -7,7 +7,7 @@ const informationSummaryData = [
   {
     id: 1,
     title: "Experience",
-    description: "2 Y.",
+    description: "3 Y.",
   },
   {
     id: 2,
