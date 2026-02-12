@@ -2,6 +2,9 @@
   "nav": {
     "home": "Home",
     "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
     "process": "Process",
     "portfolio": "Portfolio",
     "services": "Services",
@@ -256,5 +259,20 @@
       "success": "Your message has been sent. I will get back to you soon.",
       "error": "Something went wrong. Please try again later."
     }
+  },
+  "footer": {
+    "brand": "Mouhammad",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "process": "Process",
+      "portfolio": "Portfolio",
+      "blog": "Blog",
+      "services": "Services",
+      "contact": "Contact"
+    },
+    "copyright": "Copyright © {{year}} Mouhammad.",
+    "developedBy": "Developed with ❤️ by",
+    "developerName": "Mouhammad Ndour"
   }
 }

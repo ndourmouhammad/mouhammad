@@ -9,12 +9,16 @@ const NavBar = () => {
   const { t } = useTranslation();
 
   const navItems = [
-    { id: 1, name: t("nav.home"), url: "introduction" },
-    { id: 2, name: t("nav.about"), url: "profile" },
-    { id: 3, name: t("nav.process"), url: "work-process" },
-    { id: 4, name: t("nav.portfolio"), url: "portfolio" },
-    { id: 5, name: t("nav.services"), url: "services" },
-  ];
+  { id: 1, name: t("nav.home"), url: "introduction" },
+  { id: 2, name: t("nav.about"), url: "profile" },
+  { id: 3, name: t("nav.skills"), url: "skills" },       // nouveau
+  { id: 4, name: t("nav.experience"), url: "experience" }, // nouveau
+  { id: 5, name: t("nav.education"), url: "education" },   // nouveau
+  { id: 6, name: t("nav.process"), url: "work-process" },
+  { id: 7, name: t("nav.portfolio"), url: "portfolio" },
+  { id: 8, name: t("nav.services"), url: "services" },
+];
+
 
   const handleMenuClick = () => {
     if (document.activeElement instanceof HTMLElement) {
