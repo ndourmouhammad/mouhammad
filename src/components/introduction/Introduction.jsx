@@ -7,17 +7,17 @@ const informationSummaryData = [
   {
     id: 1,
     title: "Experience",
-    description: "2 Y.",
+    description: "3+ Years",
   },
   {
     id: 2,
-    title: "Projects Completed",
+    title: "Projects Delivered",
     description: "10+",
   },
   {
     id: 3,
-    title: "Happy Clients",
-    description: "+5",
+    title: "Clients & Orgs",
+    description: "5+",
   },
 ];
 
@@ -35,21 +35,33 @@ const Introduction = () => {
               Mouhammad Ndour
             </span>
           </p>
+
           <p className="text-xs xxs:text-lg lg:text-[18px] my-6">
-            I'm a Freelance <span className="bg-highlight">Developer</span>{" "}
-            and <span className="bg-highlight"> UI/UX Designer</span> based in
-            Dakar, Senegal. I strives to build immersive and beautiful web
-            applications through carefully crafted code and user-centric design.
+            A freelance <span className="bg-highlight">Full‑Stack Developer</span>{" "}
+            and <span className="bg-highlight">UI/UX Designer</span> based in Dakar, Senegal.
+            I help companies and organizations build modern web applications that are
+            intuitive, reliable and easy to maintain.
+            I enjoy working on the full lifecycle of a project, from UX and frontend
+            to backend, and I’m actively growing my skills in Spring Boot, React
+            and DevOps practices.
           </p>
-          <p className="text-center lg:text-start">
+
+          <p className="flex gap-3 justify-center lg:justify-start">
             <a
               className="btn-primary btn btn-xs xxs:btn-lg text-white"
               href="mailto:ndourmouhammad15@gmail.com"
             >
               Say Hello!
             </a>
+            <a
+              className="btn btn-xs xxs:btn-lg btn-outline"
+              href="#portfolio"
+            >
+              View Projects
+            </a>
           </p>
         </div>
+
         <div className="mx-auto lg:mx-0 relative">
           <div className="grid max-xxs:grid-flow-col grid-cols-3 w-fit mt-10 gap-1">
             {informationSummaryData.map((item) => (
@@ -58,17 +70,19 @@ const Introduction = () => {
           </div>
         </div>
       </div>
+
       <div
-        className={`max-w-134 w-full h-full max-lg:mx-auto aspect-[536/636] relative`}
+        className="max-w-134 w-full h-full max-lg:mx-auto aspect-[536/636] relative"
       >
         <img
-          className={`shadow-2xl shadow-gray-200 w-full h-full absolute bottom-0 object-cover bg-white rounded-3xl`}
+          className="shadow-2xl shadow-gray-200 w-full h-full absolute bottom-0 object-cover bg-white rounded-3xl"
           src={person}
-          alt="person"
+          alt="Mouhammad Ndour"
         />
       </div>
     </div>
   );
 };
+
 
 export default Introduction;

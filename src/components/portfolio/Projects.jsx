@@ -1,34 +1,63 @@
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+const getTagClasses = (tag) => {
+  if (tag === "Frontend App") return "bg-blue-100 text-blue-700";
+  if (tag === "Backend API") return "bg-purple-100 text-purple-700";
+  if (tag === "UI/UX Design") return "bg-pink-100 text-pink-700";
+  if (tag === "Desktop Application") return "bg-amber-100 text-amber-700";
+  if (tag === "DevOps & CI/CD") return "bg-green-100 text-green-700";
+  if (tag === "Client Project") return "bg-slate-100 text-slate-700";
+  return "bg-gray-100 text-gray-600";
+};
+
 const Projects = ({ data }) => {
   return (
     <div className="max-w-106 rounded-lg outline-[#FFFFFF] hover:shadow-2xl duration-300 transition-all shadow-gray-300 border border-gray-200 flex flex-col h-full">
-      {/* Conteneur d'image avec hauteur fixe */}
-      <div className="h-80 overflow-hidden">
-        <img 
-          src={data?.image} 
-          alt={`${data?.title} image`} 
+      <div className="h-60 overflow-hidden">
+        <img
+          src={data?.image}
+          alt={`${data?.title} image`}
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-4 xs:p-8 flex flex-col flex-grow">
-        <p className="text-gray-400 text-xs font-medium">{data?.category}</p>
+
+      <div className="p-4 xs:p-6 flex flex-col flex-grow">
+        {/* Badges */}
+        <div className="flex flex-wrap gap-2 mb-2">
+          {(data?.tags || [data?.category]).map((tag) => (
+            <span
+              key={tag}
+              className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${getTagClasses(
+                tag
+              )}`}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
         <p className="text-gray-900 text-md xxs:text-lg font-semibold pt-1 mb-3">
           {data?.title}
         </p>
+
         <p
           style={{ lineHeight: "20px", letterSpacing: "0%" }}
           className="text-gray-600 text-xs xxs:text-[14px] text-wrap flex-grow"
         >
           {data?.description}
         </p>
+
         <p
           style={{ lineHeight: "20px", letterSpacing: "0%" }}
-          className="text-gray-600 text-xs xxs:text-[14px] text-wrap flex-grow"
+          className="text-gray-600 text-xs xxs:text-[14px] text-wrap mt-2"
         >
-          <span className="text-gray-900 font-semibold">Technologies and Tools</span> : {data?.technos}
+          <span className="text-gray-900 font-semibold">
+            Technologies and tools
+          </span>
+          : {data?.technos}
         </p>
+
         <a
           href={data?.link}
           target="_blank"
@@ -37,12 +66,13 @@ const Projects = ({ data }) => {
         >
           View Project
           <span className="ms-1 xs:ms-3">
-            <FontAwesomeIcon icon={faArrowRight} size="l" className="" />
+            <FontAwesomeIcon icon={faArrowRight} size="l" />
           </span>
         </a>
       </div>
     </div>
   );
 };
+
 
 export default Projects;

@@ -5,21 +5,22 @@ const rolesData = [
     id: 1,
     title: "User Experience (UX)",
     description:
-      "I design intuitive and enjoyable experiences by understanding user needs, conducting research, and creating wireframes and prototypes that enhance usability.",
+      "I design clear user journeys and structures, based on real needs and constraints, so that people can easily understand where they are and what to do next.",
   },
   {
     id: 2,
     title: "User Interface (UI)",
     description:
-      "I craft visually appealing and consistent interfaces, focusing on layout, color, and typography to ensure a seamless and engaging user journey.",
+      "I craft modern and consistent interfaces with attention to layout, spacing, color and typography, to make products feel both professional and friendly.",
   },
   {
     id: 3,
     title: "Web Development",
     description:
-      "I build responsive and high-performance web applications using modern technologies, ensuring accessibility, scalability, and maintainability.",
+      "I build responsive web applications from frontend to backend APIs, focusing on clean code, good practices and maintainable architectures.",
   },
 ];
+
 
 const Profession = () => {
   return (
@@ -31,16 +32,15 @@ const Profession = () => {
         <p className="section-title max-md:text-center">What I do?</p>
         <div className="mt-6 text-[14px]">
           <p className="text-xs sm:text-lg font-normal text-gray-400 mb-4">
-            I specialize in designing user experiences, crafting engaging
-            interfaces, and building robust web applications that deliver value
-            and usability.
+            I work on both the design and the development side: from UX and UI to
+            implementing the frontend and backend of web applications.
           </p>
           <p className="text-xs sm:text-lg font-normal text-gray-400">
-            My approach combines creativity and technical expertise to deliver
-            solutions that are both visually appealing and highly functional for
-            users.
+            I’m also growing my skills in Spring Boot, React and DevOps practices to
+            deliver projects that are not only usable, but also reliable and ready to scale.
           </p>
         </div>
+
         <a
           href="mailto:ndourmouhammad15@gmail.com"
           className="mt-5 md:mt-12.5 btn btn-primary text-white w-fit md:py-3 md:px-6 text-[12px] sm:text-[16px] font-semibold max-md:mx-auto max-md:mb-5"

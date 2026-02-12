@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import emailjs from "emailjs-com";
 
 const telegramSVG = (
@@ -20,26 +20,33 @@ const commonClass =
 
 const Form = () => {
   const form = useRef();
+  const [status, setStatus] = useState({ type: "", message: "" });
 
   const sendEmail = (e) => {
     e.preventDefault();
 
+    setStatus({ type: "loading", message: "Sending your message..." });
+
     emailjs
       .sendForm(
-        "service_pix3shb", // Remplace par ton service ID
-        "template_21672uj", // Remplace par ton template ID
+        "service_pix3shb",
+        "template_21672uj",
         form.current,
-        "B0kTT_m7aPRuRWANm" // Remplace par ta public key (user ID)
+        "B0kTT_m7aPRuRWANm"
       )
       .then(
-        (result) => {
-          console.log(result.text);
-          alert("Message envoyé !");
-          form.current.reset(); // Réinitialiser le formulaire
+        () => {
+          setStatus({
+            type: "success",
+            message: "Your message has been sent. I will get back to you soon.",
+          });
+          form.current.reset();
         },
-        (error) => {
-          console.error(error.text);
-          alert("Erreur lors de l'envoi, réessaie.");
+        () => {
+          setStatus({
+            type: "error",
+            message: "Something went wrong. Please try again later.",
+          });
         }
       );
   };
@@ -47,26 +54,77 @@ const Form = () => {
   return (
     <div>
       <p className="text-[12px] xs:text-[14px] max-lg:text-center sm:text-lg font-normal text-soft-dark">
-        I'm always open to discussing product design work or partnership opportunities.
+        I’m always open to discussing web projects, collaborations or freelancing opportunities.
+        Tell me a bit about your idea and I’ll get back to you.
       </p>
+
       <div className="mx-2">
         <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-4 mt-4">
-          <input type="text" name="name" placeholder="Name*" className={commonClass} required />
-          <input type="email" name="email" placeholder="Email*" className={commonClass} required />
-          <input type="text" name="location" placeholder="Location*" className={commonClass} required />
+          <input
+            type="text"
+            name="name"
+            placeholder="Your name*"
+            className={commonClass}
+            required
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Your email*"
+            className={commonClass}
+            required
+          />
+          <input
+            type="text"
+            name="location"
+            placeholder="Where are you based?*"
+            className={commonClass}
+            required
+          />
           <div className="flex max-xs:flex-col max-xs:gap-4">
-            <input type="text" name="budget" placeholder="Budget*" className={`${commonClass} xs:w-[50%] me-5`} required />
-            <input type="text" name="subject" placeholder="Subject*" className={commonClass} required />
+            <input
+              type="text"
+              name="budget"
+              placeholder="Estimated budget (optional)"
+              className={`${commonClass} xs:w-[50%] me-5`}
+            />
+            <input
+              type="text"
+              name="subject"
+              placeholder="Project type or subject*"
+              className={commonClass}
+              required
+            />
           </div>
-          <input type="text" name="message" placeholder="Message*" className={commonClass} required />
+          <textarea
+            name="message"
+            placeholder="Tell me about your project*"
+            className={`${commonClass} min-h-[120px]`}
+            required
+          />
 
           <button
             type="submit"
             className="btn gap-3 max-lg:mx-auto btn-primary rounded-sm mt-5 text-[13px] md:text-[16px] w-fit font-semibold lg:mt-12.5 p-2 md:px-4"
+            disabled={status.type === "loading"}
           >
-            Submit {telegramSVG}
+            {status.type === "loading" ? "Sending..." : "Submit"} {telegramSVG}
           </button>
         </form>
+
+        {status.message && (
+          <p
+            className={`mt-3 text-sm ${
+              status.type === "success"
+                ? "text-green-600"
+                : status.type === "error"
+                ? "text-red-600"
+                : "text-gray-500"
+            }`}
+          >
+            {status.message}
+          </p>
+        )}
       </div>
     </div>
   );
