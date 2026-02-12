@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import emailjs from "emailjs-com";
+import { useTranslation } from "react-i18next";
 
 const telegramSVG = (
   <svg
@@ -20,12 +21,13 @@ const commonClass =
 
 const Form = () => {
   const form = useRef();
+  const { t } = useTranslation();
   const [status, setStatus] = useState({ type: "", message: "" });
 
   const sendEmail = (e) => {
     e.preventDefault();
 
-    setStatus({ type: "loading", message: "Sending your message..." });
+    setStatus({ type: "loading", message: t("form.status.loading") });
 
     emailjs
       .sendForm(
@@ -38,14 +40,14 @@ const Form = () => {
         () => {
           setStatus({
             type: "success",
-            message: "Your message has been sent. I will get back to you soon.",
+            message: t("form.status.success"),
           });
           form.current.reset();
         },
         () => {
           setStatus({
             type: "error",
-            message: "Something went wrong. Please try again later.",
+            message: t("form.status.error"),
           });
         }
       );
@@ -54,8 +56,7 @@ const Form = () => {
   return (
     <div>
       <p className="text-[12px] xs:text-[14px] max-lg:text-center sm:text-lg font-normal text-soft-dark">
-        I’m always open to discussing web projects, collaborations or freelancing opportunities.
-        Tell me a bit about your idea and I’ll get back to you.
+        {t("form.intro")}
       </p>
 
       <div className="mx-2">
@@ -63,21 +64,21 @@ const Form = () => {
           <input
             type="text"
             name="name"
-            placeholder="Your name*"
+            placeholder={t("form.placeholders.name")}
             className={commonClass}
             required
           />
           <input
             type="email"
             name="email"
-            placeholder="Your email*"
+            placeholder={t("form.placeholders.email")}
             className={commonClass}
             required
           />
           <input
             type="text"
             name="location"
-            placeholder="Where are you based?*"
+            placeholder={t("form.placeholders.location")}
             className={commonClass}
             required
           />
@@ -85,20 +86,20 @@ const Form = () => {
             <input
               type="text"
               name="budget"
-              placeholder="Estimated budget (optional)"
+              placeholder={t("form.placeholders.budget")}
               className={`${commonClass} xs:w-[50%] me-5`}
             />
             <input
               type="text"
               name="subject"
-              placeholder="Project type or subject*"
+              placeholder={t("form.placeholders.subject")}
               className={commonClass}
               required
             />
           </div>
           <textarea
             name="message"
-            placeholder="Tell me about your project*"
+            placeholder={t("form.placeholders.message")}
             className={`${commonClass} min-h-[120px]`}
             required
           />
@@ -108,7 +109,10 @@ const Form = () => {
             className="btn gap-3 max-lg:mx-auto btn-primary rounded-sm mt-5 text-[13px] md:text-[16px] w-fit font-semibold lg:mt-12.5 p-2 md:px-4"
             disabled={status.type === "loading"}
           >
-            {status.type === "loading" ? "Sending..." : "Submit"} {telegramSVG}
+            {status.type === "loading"
+              ? t("form.button.loading")
+              : t("form.button.idle")}{" "}
+            {telegramSVG}
           </button>
         </form>
 

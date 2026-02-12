@@ -1,42 +1,33 @@
 import baobabLogo from "../../assets/images/portfolio-images/logo-icone.svg";
 import codesriaLogo from "../../assets/images/experience/Logo-codesria.png";
+import { useTranslation } from "react-i18next";
 
-
-const experiences = [
+const baseExperiences = [
   {
     id: 1,
-    role: "Full‑Stack Web Developer",
-    company: "Baobab Connect",
-    type: "Remote · Freelance",
-    period: "Mar 2025 – Nov 2025",
-    location: "Dakar, Senegal",
-    bullets: [
-      "Led the analysis and UX/UI design for a digital agency website and internal tools.",
-      "Implemented REST APIs and database models, and integrated them with modern frontends.",
-      "Helped align technical choices with business needs, from specifications to deployment.",
-    ],
     tags: ["Frontend", "Backend", "APIs", "Client project"],
     logo: baobabLogo,
   },
   {
     id: 2,
-    role: "Web Integrator",
-    company: "CODESRIA",
-    type: "On‑site · Contract",
-    period: "Feb 2023 – Aug 2023",
-    location: "Point E, Dakar",
-    bullets: [
-      "Maintained and improved existing websites for the organization.",
-      "Worked on layout refinements, content updates and full page redesigns in CMS environments.",
-      "Ensured that new pages remained consistent with the existing visual identity.",
-    ],
     tags: ["Integration", "CMS", "Maintenance"],
     logo: codesriaLogo,
   },
 ];
 
-
 const Experience = () => {
+  const { t } = useTranslation();
+
+  // textes de l’expérience dans la langue courante
+  const translatedExperiences = t("experience.items", { returnObjects: true });
+
+  // fusion par id
+  const experiences = baseExperiences.map((exp) => {
+    const translated =
+      translatedExperiences.find((item) => item.id === exp.id) || {};
+    return { ...exp, ...translated };
+  });
+
   return (
     <div className="bg-soft-white">
       <div
@@ -44,10 +35,9 @@ const Experience = () => {
         id="experience"
       >
         <div className="max-w-144.25 mx-auto text-center mb-10">
-          <p className="section-title">Experience</p>
+          <p className="section-title">{t("experience.sectionTitle")}</p>
           <p className="font-normal text-[14px] sm:text-[16px] pt-4 text-soft-dark">
-            Some of the professional experiences where I applied my skills on real
-            projects for organizations and clients.
+            {t("experience.sectionDescription")}
           </p>
         </div>
 
@@ -85,7 +75,7 @@ const Experience = () => {
               </div>
 
               <ul className="mt-4 space-y-1.5 text-xs sm:text-sm text-gray-600">
-                {exp.bullets.map((item, index) => (
+                {exp.bullets?.map((item, index) => (
                   <li key={index}>• {item}</li>
                 ))}
               </ul>
@@ -109,4 +99,3 @@ const Experience = () => {
 };
 
 export default Experience;
-

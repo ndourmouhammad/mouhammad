@@ -1,41 +1,25 @@
 import isiLogo from "../../assets/images/education/isi.jpg";
 import simplonLogo from "../../assets/images/education/simplon.webp";
 import isepLogo from "../../assets/images/education/isep.png";
+import { useTranslation } from "react-i18next";
 
-const educationData = [
-  {
-    id: 1,
-    school: "Groupe ISI",
-    degree: "Licence 3 in Software Engineering",
-    period: "Ongoing",
-    location: "Dakar, Senegal",
-    description:
-      "Focus on software architecture, system design and project management in a professional environment.",
-    image: isiLogo,
-  },
-  {
-    id: 2,
-    school: "Simplon Sénégal",
-    degree: "Web Development Certification",
-    period: "2023 – 2024",
-    location: "Dakar, Senegal",
-    description:
-      "Intensive training in full‑stack web development with modern frameworks and agile methodologies.",
-    image: simplonLogo,
-  },
-  {
-    id: 3,
-    school: "ISEP de Diamniadio",
-    degree: "BTS in Networks & IoT",
-    period: "2020 – 2022",
-    location: "Diamniadio, Senegal",
-    description:
-      "Training in system administration, networking protocols and connected devices (IoT).",
-    image: isepLogo,
-  },
+const baseEducation = [
+  { id: 1, image: isiLogo },
+  { id: 2, image: simplonLogo },
+  { id: 3, image: isepLogo },
 ];
 
 const Education = () => {
+  const { t } = useTranslation();
+
+  const translatedEducation = t("education.items", { returnObjects: true });
+
+  const educationData = baseEducation.map((item) => {
+    const translated =
+      translatedEducation.find((edu) => edu.id === item.id) || {};
+    return { ...item, ...translated };
+  });
+
   return (
     <div className="bg-soft-white">
       <div
@@ -43,9 +27,9 @@ const Education = () => {
         id="education"
       >
         <div className="max-w-144.25 mx-auto text-center mb-10">
-          <p className="section-title">Education</p>
+          <p className="section-title">{t("education.sectionTitle")}</p>
           <p className="font-normal text-[14px] sm:text-[16px] pt-4 text-soft-dark">
-            The schools and programs that helped me build my technical and professional foundation.
+            {t("education.sectionDescription")}
           </p>
         </div>
 

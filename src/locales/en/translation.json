@@ -98,5 +98,163 @@
   "projectCard": {
     "technosLabel": "Technologies and tools",
     "viewProject": "View Project"
+  },
+  "experience": {
+    "sectionTitle": "Experience",
+    "sectionDescription": "Some of the professional experiences where I applied my skills on real projects for organizations and clients.",
+    "items": [
+      {
+        "id": 1,
+        "role": "Full‑Stack Web Developer",
+        "company": "Baobab Connect",
+        "type": "Remote · Freelance",
+        "period": "Mar 2025 – Nov 2025",
+        "location": "Dakar, Senegal",
+        "bullets": [
+          "Led the analysis and UX/UI design for a digital agency website and internal tools.",
+          "Implemented REST APIs and database models, and integrated them with modern frontends.",
+          "Helped align technical choices with business needs, from specifications to deployment."
+        ]
+      },
+      {
+        "id": 2,
+        "role": "Web Integrator",
+        "company": "CODESRIA",
+        "type": "On‑site · Contract",
+        "period": "Feb 2023 – Aug 2023",
+        "location": "Point E, Dakar",
+        "bullets": [
+          "Maintained and improved existing websites for the organization.",
+          "Worked on layout refinements, content updates and full page redesigns in CMS environments.",
+          "Ensured that new pages remained consistent with the existing visual identity."
+        ]
+      }
+    ]
+  },
+  "education": {
+    "sectionTitle": "Education",
+    "sectionDescription": "The schools and programs that helped me build my technical and professional foundation.",
+    "items": [
+      {
+        "id": 1,
+        "school": "Groupe ISI",
+        "degree": "Licence 3 in Software Engineering",
+        "period": "Ongoing",
+        "location": "Dakar, Senegal",
+        "description": "Focus on software architecture, system design and project management in a professional environment."
+      },
+      {
+        "id": 2,
+        "school": "Simplon Sénégal",
+        "degree": "Web Development Certification",
+        "period": "2023 – 2024",
+        "location": "Dakar, Senegal",
+        "description": "Intensive training in full‑stack web development with modern frameworks and agile methodologies."
+      },
+      {
+        "id": 3,
+        "school": "ISEP de Diamniadio",
+        "degree": "BTS in Networks & IoT",
+        "period": "2020 – 2022",
+        "location": "Diamniadio, Senegal",
+        "description": "Training in system administration, networking protocols and connected devices (IoT)."
+      }
+    ]
+  },
+  "workProcess": {
+    "sectionTitle": "Work Process",
+    "paragraph1": "From the first idea to the final release, I like to understand the real needs, design clear user journeys and then implement them with reliable code.",
+    "paragraph2": "My process is simple: listen, analyze, design and build. I focus on clarity, maintainability and user experience so each project can grow over time.",
+    "steps": [
+      {
+        "id": 1,
+        "title": "Discover",
+        "description": "Understand the context, goals and constraints of the project through discussions, research and existing materials."
+      },
+      {
+        "id": 2,
+        "title": "Analyze",
+        "description": "Define user flows, main features and technical choices to make sure the solution is realistic and aligned with the needs."
+      },
+      {
+        "id": 3,
+        "title": "Design & Build",
+        "description": "Design clean interfaces and implement them with structured, maintainable code on both frontend and backend."
+      },
+      {
+        "id": 4,
+        "title": "Test & Launch",
+        "description": "Test, refine and deploy the product, monitoring its behavior and preparing it to evolve over time."
+      }
+    ]
+  },
+  "profession": {
+    "sectionTitle": "What I do?",
+    "paragraph1": "I work on both the design and the development side: from UX and UI to implementing the frontend and backend of web applications.",
+    "paragraph2": "I’m also growing my skills in Spring Boot, React and DevOps practices to deliver projects that are not only usable, but also reliable and ready to scale.",
+    "roles": [
+      {
+        "id": 1,
+        "title": "User Experience (UX)",
+        "description": "I design clear user journeys and structures, based on real needs and constraints, so that people can easily understand where they are and what to do next."
+      },
+      {
+        "id": 2,
+        "title": "User Interface (UI)",
+        "description": "I craft modern and consistent interfaces with attention to layout, spacing, color and typography, to make products feel both professional and friendly."
+      },
+      {
+        "id": 3,
+        "title": "Web Development",
+        "description": "I build responsive web applications from frontend to backend APIs, focusing on clean code, good practices and maintainable architectures."
+      }
+    ],
+    "cta": "Say Hello!"
+  },
+  "workTogether": {
+    "heading": "Do you have a project in mind? Let's talk about it.",
+    "description": "Whether it's a new web application, a redesign or a technical experiment, I'm open to discussing ideas and finding the right way to turn them into real, usable products.",
+    "cta": "Let's work together"
+  },
+  "contact": {
+    "title": "Let’s discuss your project",
+    "description": "I’m available for freelance work and collaborations. If you have a web project, a redesign or a technical idea in mind, feel free to reach out.",
+    "addressCards": [
+      {
+        "id": 1,
+        "title": "Address",
+        "description": "Dakar Plateau, Senegal"
+      },
+      {
+        "id": 2,
+        "title": "My Email",
+        "description": "ndourmouhammad15@gmail.com"
+      },
+      {
+        "id": 3,
+        "title": "Call Me Now",
+        "description": "+221 78 103 35 01"
+      }
+    ]
+  },
+  "form": {
+    "intro": "I’m always open to discussing web projects, collaborations or freelancing opportunities. Tell me a bit about your idea and I’ll get back to you.",
+    "placeholders": {
+      "name": "Your name*",
+      "email": "Your email*",
+      "location": "Where are you based?*",
+      "budget": "Estimated budget (optional)",
+      "subject": "Project type or subject*",
+      "message": "Tell me about your project*"
+    },
+    "button": {
+      "idle": "Submit",
+      "loading": "Sending..."
+    },
+    "status": {
+      "loading": "Sending your message...",
+      "success": "Your message has been sent. I will get back to you soon.",
+      "error": "Something went wrong. Please try again later."
+    }
   }
 }

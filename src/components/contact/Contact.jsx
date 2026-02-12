@@ -6,27 +6,25 @@ import {
 import Address from "./Address";
 import Form from "./Form";
 import SocialMedia from "../common/socialMedia/SocialMedia";
+import { useTranslation } from "react-i18next";
 
-const addressData = [
-  {
-    icon: faLocationDot,
-    title: "Address",
-    description: "Dakar Plateau, Senegal",
-  },
-  {
-    icon: faEnvelope,
-    title: "My Email",
-    description: "ndourmouhammad15@gmail.com",
-  },
-  {
-    icon: faPhone,
-    title: "Call Me Now",
-    description: "+221 78 103 35 01",
-  },
+const addressBase = [
+  { id: 1, icon: faLocationDot },
+  { id: 2, icon: faEnvelope },
+  { id: 3, icon: faPhone },
 ];
 
-
 const Contact = () => {
+  const { t } = useTranslation();
+
+  const translatedAddress = t("contact.addressCards", { returnObjects: true });
+
+  const addressData = addressBase.map((base) => {
+    const translated =
+      translatedAddress.find((item) => item.id === base.id) || {};
+    return { ...base, ...translated };
+  });
+
   return (
     <div className="relative -bottom-15 -mt-15 z-10 px-2">
       <div
@@ -37,26 +35,27 @@ const Contact = () => {
           <div>
             <div>
               <p className="text-[35px] max-lg:hidden font-semibold text-nowrap text-[#132238]">
-                Let’s discuss your project
+                {t("contact.title")}
               </p>
               <p className="text-[12px] xs:text-[14px] sm:text-lg md:text-lg max-lg:text-center pt-4 font-normal text-soft-dark">
-                I’m available for freelance work and collaborations. If you have a web project,
-                a redesign or a technical idea in mind, feel free to reach out.
+                {t("contact.description")}
               </p>
-
             </div>
+
             <div className="my-8.75 sm:max-lg:flex justify-between items-center">
               {addressData.map((item, index) => (
                 <Address item={item} key={index} />
               ))}
             </div>
+
             <div className="w-full max-lg:text-center max-md:mb-4">
               <SocialMedia />
             </div>
           </div>
+
           <div className="w-full overflow-y-scroll py-6.5">
             <p className="text-xl mb-2 xs:text-2xl sm:text-2xl md:text-[38px] font-semibold text-[#132238] lg:hidden text-center">
-              Let’s discuss your project
+              {t("contact.title")}
             </p>
             <Form />
           </div>
