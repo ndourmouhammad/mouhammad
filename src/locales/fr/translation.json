@@ -1,0 +1,101 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "A propos",
+    "process": "Processus",
+    "portfolio": "Portfolio",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "intro": {
+    "hello": "Bonjour, je suis",
+    "name": "Mouhammad Ndour",
+    "paragraph": "Développeur <highlight>Full‑Stack freelance</highlight> et <highlight>UI/UX Designer</highlight> basé à Dakar, Sénégal. J’aide les entreprises et organisations à créer des applications web modernes, intuitives, fiables et faciles à maintenir. J’aime travailler sur tout le cycle d’un projet, de l’UX et du frontend au backend, et je développe activement mes compétences en Spring Boot, React et pratiques DevOps.",
+    "ctaSayHello": "Discutons ensemble",
+    "ctaViewProjects": "Voir les projets",
+    "stats": {
+      "experienceTitle": "Expérience",
+      "experienceValue": "3+ ans",
+      "projectsTitle": "Projets livrés",
+      "projectsValue": "10+",
+      "clientsTitle": "Clients & Orgs",
+      "clientsValue": "5+"
+    }
+  },
+  "profile": {
+    "title": "Je suis Développeur Full‑Stack et UI/UX Designer",
+    "paragraph1": "Je conçois et développe des applications web modernes et responsives pour des clients, startups et organisations. J’aime travailler sur un produit de l’idée jusqu’à la mise en production, en combinant interfaces claires et solide ingénierie.",
+    "paragraph2": "Aujourd’hui je travaille principalement avec des technologies web, côté frontend et backend, et je renforce activement mes compétences en Spring Boot, React et pratiques DevOps pour construire des systèmes plus scalables et maintenables.",
+    "ctaViewProjects": "Voir les projets",
+    "ctaDownloadCv": "Télécharger le CV"
+  },
+  "skills": {
+    "sectionTitle": "Compétences & Outils",
+    "sectionDescription": "Voici les principales technologies et outils avec lesquels je travaille, du frontend et backend aux bases de données et au DevOps."
+  },
+  "portfolio": {
+    "sectionTitle": "Portfolio",
+    "sectionDescription": "Voici une sélection de projets clients et d’initiatives personnelles réalisés pour de vrais besoins : sites scolaires, plateformes de tourisme, outils internes et expérimentations DevOps. Chaque projet reflète mon attention à la clarté, à l’expérience utilisateur et à la fiabilité du code.",
+    "filters": {
+      "all": "Tous",
+      "uiux": "UI/UX Design",
+      "backend": "API Backend",
+      "frontend": "Application Frontend",
+      "desktop": "Application Desktop",
+      "devops": "DevOps & CI/CD"
+    },
+    "pagination": {
+      "prev": "Précédent",
+      "next": "Suivant"
+    },
+    "viewMoreGithub": "Voir plus sur GitHub",
+    "projects": [
+      {
+        "id": 1,
+        "title": "Baobab Connect – Site d’agence digitale",
+        "description": "Site vitrine pour une agence digitale à Dakar, pensé pour présenter clairement les services et faciliter la prise de contact des prospects.",
+        "technos": "HTML5, CSS3, Bootstrap, PHPMailer, Git, GitHub, Hostinger (déploiement)"
+      },
+      {
+        "id": 2,
+        "title": "Groupe Scolaire Mamadou Thienty – Site web",
+        "description": "Site moderne qui permet aux parents et visiteurs de trouver rapidement programmes, actualités et informations de contact.",
+        "technos": "Vue.js 3, TailwindCSS, Axios, EmailJS, Git, GitHub, Hostinger (déploiement)"
+      },
+      {
+        "id": 4,
+        "title": "Sénégal en Vue – UI/UX Design",
+        "description": "Conception produit pour une plateforme de tourisme : parcours utilisateurs, écrans et interactions centrés sur la clarté et la découverte des sites.",
+        "technos": "Miro, Figma (user journeys, wireframes, UI haute fidélité)"
+      },
+      {
+        "id": 5,
+        "title": "Sénégal en Vue – API Backend",
+        "description": "API REST pour la plateforme, gérant l’authentification, les modèles de données et la communication avec le frontend.",
+        "technos": "Laravel, JWT, Insomnia, Swagger, Gmail, Git, GitHub"
+      },
+      {
+        "id": 7,
+        "title": "Calculator Backend – Spring Boot",
+        "description": "Service backend pour une calculatrice, exposant des endpoints REST pour gérer les opérations arithmétiques et la logique métier côté serveur.",
+        "technos": "Spring Boot, conception d’API REST, Docker, Jenkins, SonarQube, Nexus, Git, GitHub (expérimentations CI/CD)"
+      },
+      {
+        "id": 8,
+        "title": "Mini système bancaire",
+        "description": "Mini système bancaire pédagogique explorant les concepts de comptes, transactions et soldes, avec un focus sur une logique métier propre.",
+        "technos": "Java, JavaFX, JPA/Hibernate, PostgreSQL, SceneBuilder, Git, GitHub"
+      },
+      {
+        "id": 9,
+        "title": "Pipeline CI/CD sur AWS",
+        "description": "Projet d’expérimentation pour automatiser les étapes de build et de déploiement avec un pipeline CI/CD, afin de mieux comprendre le chemin du code jusqu’à la production.",
+        "technos": "Django, concepts CI/CD, configuration de pipeline, services AWS (projet d’apprentissage)"
+      }
+    ]
+  },
+  "projectCard": {
+    "technosLabel": "Technologies et outils",
+    "viewProject": "Voir le projet"
+  }
+}

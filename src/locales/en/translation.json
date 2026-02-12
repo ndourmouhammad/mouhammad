@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "process": "Process",
+    "portfolio": "Portfolio",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "intro": {
+    "hello": "Hello, I’m",
+    "name": "Mouhammad Ndour",
+    "paragraph": "A freelance <highlight>Full‑Stack Developer</highlight> and <highlight>UI/UX Designer</highlight> based in Dakar, Senegal. I help companies and organizations build modern web applications that are intuitive, reliable and easy to maintain. I enjoy working on the full lifecycle of a project, from UX and frontend to backend, and I’m actively growing my skills in Spring Boot, React and DevOps practices.",
+    "ctaSayHello": "Say Hello!",
+    "ctaViewProjects": "View Projects",
+    "stats": {
+      "experienceTitle": "Experience",
+      "experienceValue": "3+ Years",
+      "projectsTitle": "Projects Delivered",
+      "projectsValue": "10+",
+      "clientsTitle": "Clients & Orgs",
+      "clientsValue": "5+"
+    }
+  },
+  "profile": {
+    "title": "I am a Full‑Stack Developer and UI/UX Designer",
+    "paragraph1": "I design and develop modern, responsive web applications for clients, startups and organizations. I like to work on products from the idea to the delivery, mixing clear user interfaces with solid engineering.",
+    "paragraph2": "Today I mainly work with web technologies on both frontend and backend, and I’m actively strengthening my skills in Spring Boot, React and DevOps practices to build more scalable and maintainable systems.",
+    "ctaViewProjects": "View Projects",
+    "ctaDownloadCv": "Download CV"
+  },
+  "skills": {
+    "sectionTitle": "Skills & Tools",
+    "sectionDescription": "Here are the main technologies and tools I work with, from frontend and backend to databases and DevOps."
+  },
+  "portfolio": {
+    "sectionTitle": "Portfolio",
+    "sectionDescription": "Here is a selection of client projects and personal initiatives where I worked on real needs: school websites, tourism platforms, internal tools and DevOps experiments. Each project reflects my focus on clarity, user experience and reliable code.",
+    "filters": {
+      "all": "All",
+      "uiux": "UI/UX Design",
+      "backend": "Backend API",
+      "frontend": "Frontend App",
+      "desktop": "Desktop Application",
+      "devops": "DevOps & CI/CD"
+    },
+    "pagination": {
+      "prev": "Prev",
+      "next": "Next"
+    },
+    "viewMoreGithub": "View more on GitHub",
+    "projects": [
+      {
+        "id": 1,
+        "title": "Baobab Connect – Digital Agency Website",
+        "description": "Marketing website for a digital agency in Dakar, designed to clearly present services and make it easy for prospects to get in touch.",
+        "technos": "HTML5, CSS3, Bootstrap, PHPMailer, Git, GitHub, Hostinger (deployment)"
+      },
+      {
+        "id": 2,
+        "title": "Groupe Scolaire Mamadou Thienty Website",
+        "description": "Modern school website that helps parents and visitors quickly find programs, news and contact information.",
+        "technos": "Vue.js 3, TailwindCSS, Axios, EmailJS, Git, GitHub, Hostinger (deployment)"
+      },
+      {
+        "id": 4,
+        "title": "Sénégal en Vue – UI/UX Design",
+        "description": "Product design for a tourism platform: user flows, screens and interactions focused on clarity and easy discovery of sites.",
+        "technos": "Miro, Figma (user journeys, wireframes, high‑fidelity UI)"
+      },
+      {
+        "id": 5,
+        "title": "Sénégal en Vue – API Backend",
+        "description": "REST API for the platform, handling authentication, data models and communication with the frontend.",
+        "technos": "Laravel, JWT, Insomnia, Swagger, Gmail, Git, GitHub"
+      },
+      {
+        "id": 7,
+        "title": "Calculator Backend – Spring Boot",
+        "description": "Backend service for a calculator application, exposing REST endpoints to handle arithmetic operations and business logic on the server side.",
+        "technos": "Spring Boot, REST API design, Docker, Jenkins, SonarQube, Nexus, Git, GitHub (with CI/CD experimentation)"
+      },
+      {
+        "id": 8,
+        "title": "Mini Banking System",
+        "description": "Educational mini banking system exploring core banking concepts like accounts, transactions and balances, with a focus on clean domain logic.",
+        "technos": "Java, JavaFX, JPA/Hibernate, PostgreSQL, SceneBuilder, Git, GitHub"
+      },
+      {
+        "id": 9,
+        "title": "CI/CD Pipeline on AWS",
+        "description": "Experimentation project to automate build and deployment steps with a CI/CD pipeline, to better understand how code goes from commit to production.",
+        "technos": "Django, CI/CD concepts, pipeline configuration, AWS services (learning project)"
+      }
+    ]
+  }
+  ,
+  "projectCard": {
+    "technosLabel": "Technologies and tools",
+    "viewProject": "View Project"
+  }
+}

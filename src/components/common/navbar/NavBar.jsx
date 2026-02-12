@@ -1,53 +1,53 @@
 import { useEffect, useState } from "react";
 import logo from "../../../assets/logoo.jpg";
 import { Link } from "react-scroll";
-
-const navItems = [
-  { id: 1, name: "Home", url: "introduction" },
-  { id: 2, name: "About", url: "profile" },
-  { id: 3, name: "Process", url: "work-process" },
-  { id: 4, name: "Portfolio", url: "portfolio" },
-  // { id: 5, name: "Blog", url: "blog" },
-  { id: 6, name: "Services", url: "services" },
-];
-
-const handleMenuClick = () => {
-  if (document.activeElement instanceof HTMLElement) {
-    document.activeElement.blur();
-  }
-};
-
-const menu = navItems.map((item) => (
-  <li key={item.id} onMouseDown={(e) => e.preventDefault()}>
-    <Link
-      onClick={handleMenuClick}
-      to={item.url.toLowerCase()}
-      smooth={true}
-      duration={1000}
-      spy={true}
-      offset={-140}
-      activeStyle={{
-        backgroundColor: "#481922",
-        color: "white",
-      }}
-      className={`hover:text-picto-primary px-5 py-3 mx-1`}
-    >
-      {item.name}
-    </Link>
-  </li>
-));
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../LanguageSwitcher";
 
 const NavBar = () => {
   const [position, setPosition] = useState(0);
+  const { t } = useTranslation();
+
+  const navItems = [
+    { id: 1, name: t("nav.home"), url: "introduction" },
+    { id: 2, name: t("nav.about"), url: "profile" },
+    { id: 3, name: t("nav.process"), url: "work-process" },
+    { id: 4, name: t("nav.portfolio"), url: "portfolio" },
+    { id: 5, name: t("nav.services"), url: "services" },
+  ];
+
+  const handleMenuClick = () => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  };
+
+  const menu = navItems.map((item) => (
+    <li key={item.id} onMouseDown={(e) => e.preventDefault()}>
+      <Link
+        onClick={handleMenuClick}
+        to={item.url.toLowerCase()}
+        smooth={true}
+        duration={1000}
+        spy={true}
+        offset={-140}
+        activeStyle={{
+          backgroundColor: "#481922",
+          color: "white",
+        }}
+        className="hover:text-picto-primary px-5 py-3 mx-1"
+      >
+        {item.name}
+      </Link>
+    </li>
+  ));
 
   useEffect(() => {
     const handleScroll = () => {
       setPosition(window.scrollY);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -60,6 +60,7 @@ const NavBar = () => {
     >
       <div className="navbar flex justify-between mx-auto content">
         <div className="flex items-center justify-between">
+          {/* Menu mobile */}
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
               <svg
@@ -79,15 +80,16 @@ const NavBar = () => {
             </div>
             <ul
               tabIndex={0}
-              className={`menu menu-lg dropdown-content rounded-box z-1 mt-3 w-lvw p-2 shadow font-semibold flex-nowrap bg-white text-black`}
+              className="menu menu-lg dropdown-content rounded-box z-1 mt-3 w-lvw p-2 shadow font-semibold flex-nowrap bg-white text-black"
             >
               {menu}
             </ul>
           </div>
 
+          {/* Logo */}
           <Link
             href="#introduction"
-            to={`introduction`}
+            to="introduction"
             smooth={true}
             duration={900}
             className="flex items-center border-0 lg:max-xxl:ps-5"
@@ -99,19 +101,25 @@ const NavBar = () => {
           </Link>
         </div>
 
-        <div className="lg:flex items-center">
+        <div className="lg:flex items-center gap-4">
+          {/* Menu desktop */}
           <ul className="hidden lg:flex menu menu-horizontal text-[16px] font-medium md:shrink-0">
             {menu}
           </ul>
-          <p className="">
+
+          {/* Switcher de langue */}
+          <LanguageSwitcher />
+
+          {/* Bouton contact */}
+          <p>
             <Link
               className="btn btn-sm xs:btn-md sm:btn-lg btn-primary"
               href="#contact"
-              to={`contact`}
+              to="contact"
               smooth={true}
               duration={900}
             >
-              Contact
+              {t("nav.contact")}
             </Link>
           </p>
         </div>

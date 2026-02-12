@@ -1,5 +1,6 @@
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useTranslation } from "react-i18next";
 
 const getTagClasses = (tag) => {
   if (tag === "Frontend App") return "bg-blue-100 text-blue-700";
@@ -12,6 +13,8 @@ const getTagClasses = (tag) => {
 };
 
 const Projects = ({ data }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="max-w-106 rounded-lg outline-[#FFFFFF] hover:shadow-2xl duration-300 transition-all shadow-gray-300 border border-gray-200 flex flex-col h-full">
       <div className="h-60 overflow-hidden">
@@ -53,7 +56,7 @@ const Projects = ({ data }) => {
           className="text-gray-600 text-xs xxs:text-[14px] text-wrap mt-2"
         >
           <span className="text-gray-900 font-semibold">
-            Technologies and tools
+            {t("projectCard.technosLabel")}
           </span>
           : {data?.technos}
         </p>
@@ -64,7 +67,7 @@ const Projects = ({ data }) => {
           rel="noopener noreferrer"
           className="btn hover:border-picto-primary hover:text-picto-primary bg-white text-sm xs:text-[16px] font-semibold hover:gap-3 xs:hover:gap-4 transition-all duration-300 mt-5 xs:py-5.75 px-6 max-sm:w-full inline-flex items-center justify-center"
         >
-          View Project
+          {t("projectCard.viewProject")}
           <span className="ms-1 xs:ms-3">
             <FontAwesomeIcon icon={faArrowRight} size="l" />
           </span>
@@ -73,6 +76,5 @@ const Projects = ({ data }) => {
     </div>
   );
 };
-
 
 export default Projects;
