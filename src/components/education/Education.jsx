@@ -23,7 +23,7 @@ const Education = () => {
   return (
     <div className="bg-soft-white">
       <div
-        className="content py-10 md:py-15 lg:py-20 max-xxl:px-4 xxl:px-2"
+        className="content py-16 md:py-20 max-xxl:px-4 xxl:px-2"
         id="education"
       >
         <div className="max-w-144.25 mx-auto text-center mb-10">

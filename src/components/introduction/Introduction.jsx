@@ -1,6 +1,6 @@
-import person from "../../assets/images/mouha.png";
 import "./introduction.css";
 import InformationSummary from "./InformationSummary";
+import SocialMedia from "../common/socialMedia/SocialMedia";
 import { useTranslation, Trans } from "react-i18next";
 
 const Introduction = () => {
@@ -26,58 +26,53 @@ const Introduction = () => {
 
   return (
     <div
-      className="flex max-lg:flex-col-reverse sm:justify-between pt-10 lg:pt-31.5 lg:mb-27.5 max-xl:gap-2 p-2 max-xxl:px-4"
+      className="flex flex-col items-center text-center pt-16 md:pt-24 lg:pt-32 pb-10 px-4 max-xxl:px-4"
       id="introduction"
     >
-      <div className="w-full flex flex-col justify-between max-lg:text-center">
-        <div className="pt-13 me-31.5 w-full lg:w-auto transition-all duration-500">
-          <p className="text-3xl xxs:text-4xl sm:max-xl:text-5xl xl:text-6xl font-semibold w-full">
-            {t("intro.hello")}
-            <span className="text-nowrap shrink-0 inline-block w-full">
-              {t("intro.name")}
-            </span>
-          </p>
+      {/* Heading */}
+      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight">
+        {t("intro.hello")}
+        <span className="block text-picto-primary mt-2">
+          {t("intro.name")}
+        </span>
+      </h1>
 
-          <p className="text-xs xxs:text-lg lg:text-[18px] my-6">
-            <Trans
-              i18nKey="intro.paragraph"
-              components={{
-                highlight: <span className="bg-highlight" />,
-              }}
-            />
-          </p>
+      {/* Description */}
+      <p className="max-w-2xl text-sm sm:text-base md:text-lg text-gray-600 mt-6 leading-relaxed">
+        <Trans
+          i18nKey="intro.paragraph"
+          components={{
+            highlight: <span className="bg-highlight" />,
+          }}
+        />
+      </p>
 
-          <p className="flex gap-3 justify-center lg:justify-start">
-            <a
-              className="btn-primary btn btn-xs xxs:btn-lg text-white"
-              href="mailto:ndourmouhammad15@gmail.com"
-            >
-              {t("intro.ctaSayHello")}
-            </a>
-            <a
-              className="btn btn-xs xxs:btn-lg btn-outline"
-              href="#portfolio"
-            >
-              {t("intro.ctaViewProjects")}
-            </a>
-          </p>
-        </div>
-
-        <div className="mx-auto lg:mx-0 relative">
-          <div className="grid max-xxs:grid-flow-col grid-cols-3 w-fit mt-10 gap-1">
-            {informationSummaryData.map((item) => (
-              <InformationSummary key={item.id} item={item} />
-            ))}
-          </div>
-        </div>
+      {/* CTA Buttons */}
+      <div className="flex flex-wrap gap-3 justify-center mt-8">
+        <a
+          className="btn btn-lg btn-primary text-white"
+          href="mailto:ndourmouhammad15@gmail.com"
+        >
+          {t("intro.ctaSayHello")}
+        </a>
+        <a
+          className="btn btn-lg btn-outline hover:border-picto-primary hover:text-picto-primary"
+          href="#portfolio"
+        >
+          {t("intro.ctaViewProjects")}
+        </a>
       </div>
 
-      <div className="max-w-134 w-full h-full max-lg:mx-auto aspect-[536/636] relative">
-        <img
-          className="shadow-2xl shadow-gray-200 w-full h-full absolute bottom-0 object-cover bg-white rounded-3xl"
-          src={person}
-          alt="Mouhammad Ndour"
-        />
+      {/* Social Media */}
+      <div className="flex gap-1 mt-8">
+        <SocialMedia />
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-3 w-full max-w-lg mt-12 gap-3">
+        {informationSummaryData.map((item) => (
+          <InformationSummary key={item.id} item={item} />
+        ))}
       </div>
     </div>
   );

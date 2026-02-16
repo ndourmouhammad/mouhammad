@@ -26,7 +26,7 @@ const Contact = () => {
   });
 
   return (
-    <div className="relative -bottom-15 -mt-15 z-10 px-2">
+    <div className="py-16 md:py-20 px-4">
       <div
         className="content p-4 md:p-10 lg:p-22 bg-white rounded-2xl shadow-[0px_0px_90px_9px_rgba(0,_0,_0,_0.1)]"
         id="contact"

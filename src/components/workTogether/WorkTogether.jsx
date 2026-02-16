@@ -6,7 +6,7 @@ const WorkTogether = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="py-25 max-w-169 mx-auto px-2">
+    <div className="py-16 md:py-20 max-w-169 mx-auto px-4">
       <div className="text-center">
         <p className="text-white md:font-semibold text-2xl sm:text-3xl md:text-5xl pb-8">
           {t("workTogether.heading")}

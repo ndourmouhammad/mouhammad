@@ -130,7 +130,7 @@ const Portfolio = () => {
 
   return (
     <div
-      className="content mt-10 md:mt-15 xl:mt-25 mb-10 md:mb-25 max-xxl:p-2"
+      className="content py-16 md:py-20 max-xxl:px-4"
       id="portfolio"
     >
       <div className="xl:mb-17.5 mb-5">

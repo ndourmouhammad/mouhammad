@@ -10,7 +10,7 @@ const Profile = () => {
 
   return (
     <div
-      className="relative mx-4 xxl:mx-0.5 -bottom-20 lg:-bottom-28 z-10 rounded-2xl bg-white drop-shadow-2xl max-xl:mb-5 shadow-white xl:p-28 lg:p-20 md:p-16 sm:p-10 p-4"
+      className="mx-4 xxl:mx-0.5 mt-16 md:mt-20 z-10 rounded-2xl bg-white drop-shadow-2xl shadow-white xl:p-28 lg:p-20 md:p-16 sm:p-10 p-4"
       id="profile"
     >
       <div className="flex max-md:flex-col justify-between items-center gap-6">
