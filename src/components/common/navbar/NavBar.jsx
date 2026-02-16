@@ -93,16 +93,16 @@ const NavBar = () => {
             to="introduction"
             smooth={true}
             duration={900}
-            className="flex items-center border-0 lg:max-xxl:ps-5"
+            className="flex items-center border-0 lg:max-xxl:ps-5 overflow-hidden shrink min-w-0"
           >
-            <img src={logo} className="h-8 sm:h-14 rounded-2xl" alt="logo" />
-            <p className="text-2xl sm:text-[32px] my-auto ms-[12px] font-semibold">
+            <img src={logo} className="h-8 sm:h-14 rounded-2xl shrink-0" alt="logo" />
+            <p className="hidden xs:block text-lg sm:text-2xl md:text-[32px] my-auto ms-2 sm:ms-3 font-semibold truncate">
               Mouhammad
             </p>
           </Link>
         </div>
 
-        <div className="lg:flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {/* Menu desktop */}
           <ul className="hidden lg:flex menu menu-horizontal text-[16px] font-medium md:shrink-0">
             {menu}
@@ -112,17 +112,15 @@ const NavBar = () => {
           <LanguageSwitcher />
 
           {/* Bouton contact */}
-          <p>
-            <Link
-              className="btn btn-sm xs:btn-md sm:btn-lg btn-primary"
-              href="#contact"
-              to="contact"
-              smooth={true}
-              duration={900}
-            >
-              {t("nav.contact")}
-            </Link>
-          </p>
+          <Link
+            className="btn btn-xs sm:btn-sm md:btn-md btn-primary text-xs sm:text-sm whitespace-nowrap"
+            href="#contact"
+            to="contact"
+            smooth={true}
+            duration={900}
+          >
+            {t("nav.contact")}
+          </Link>
         </div>
       </div>
     </div>
