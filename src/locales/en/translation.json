@@ -265,9 +265,7 @@
     "nav": {
       "home": "Home",
       "about": "About",
-      "process": "Process",
       "portfolio": "Portfolio",
-      "blog": "Blog",
       "services": "Services",
       "contact": "Contact"
     },

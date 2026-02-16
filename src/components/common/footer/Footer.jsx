@@ -1,15 +1,14 @@
 import logo from "../../../assets/logoo.png";
+import { Link } from "react-scroll";
 import { useTranslation } from "react-i18next";
+import SocialMedia from "../socialMedia/SocialMedia";
 
-/* Footer navLinks */
 const navItems = [
-  { id: 1, key: "home", url: "home" },
-  { id: 2, key: "about", url: "about" },
-  { id: 3, key: "process", url: "process" },
-  { id: 4, key: "portfolio", url: "portfolio" },
-  { id: 5, key: "blog", url: "blog" },
-  { id: 6, key: "services", url: "services" },
-  { id: 7, key: "contact", url: "contact" },
+  { id: 1, key: "home", url: "introduction" },
+  { id: 2, key: "about", url: "profile" },
+  { id: 3, key: "portfolio", url: "portfolio" },
+  { id: 4, key: "services", url: "services" },
+  { id: 5, key: "contact", url: "contact" },
 ];
 
 const copyrightYear = new Date().getFullYear();
@@ -18,44 +17,62 @@ const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="pt-25 md:pt-40 content max-2xl:px-3">
-      <div className="flex max-md:flex-col justify-between mx-0 items-center h-full w-full text-neutral-200">
-        <a href="#" className="flex items-center border-0">
-          <img src={logo} className="h-8 sm:h-14 rounded-2xl" alt="logo" />
-          <p className="text-3xl sm:text-[32px] my-auto ms-[12px] font-semibold">
+    <div className="pt-20 md:pt-32 pb-8 content max-2xl:px-4">
+      {/* Top section: logo + social */}
+      <div className="flex flex-col items-center gap-6 mb-10">
+        <Link
+          to="introduction"
+          smooth={true}
+          duration={900}
+          className="flex items-center cursor-pointer border-0"
+        >
+          <img src={logo} className="h-10 sm:h-14 rounded-2xl" alt="logo" />
+          <p className="text-2xl sm:text-[32px] my-auto ms-3 font-semibold text-neutral-200">
             {t("footer.brand")}
           </p>
-        </a>
+        </Link>
 
-        <div className="mx-7 max-md:my-7 text-center">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              className="mx-2 group inline-block relative w-fit text-[12px] sm:text-[16px]"
-              href={`#${item.url}`}
-            >
-              {t(`footer.nav.${item.key}`)}
-              <span className="absolute left-0 bottom-0 h-0.5 w-full bg-white scale-x-0 duration-300 group-hover:scale-x-100"></span>
-            </a>
-          ))}
+        {/* Social Media Icons */}
+        <div className="flex gap-2">
+          <SocialMedia variant="footer" />
         </div>
-
-        <p className="text-[12px] sm:text-[16px]">
-          {t("footer.copyright", { year: copyrightYear })}
-        </p>
       </div>
 
-      <p className="text-white text-center max-xs:text-[12px] max-md:text-[14px] w-full py-10">
-        {t("footer.developedBy")}{" "}
-        <a
-          href="#!"
-          className="underline font-bold"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t("footer.developerName")}
-        </a>
-      </p>
+      {/* Navigation links */}
+      <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10">
+        {navItems.map((item) => (
+          <Link
+            key={item.id}
+            to={item.url}
+            smooth={true}
+            duration={900}
+            offset={-140}
+            className="group relative text-sm sm:text-base text-neutral-400 hover:text-white cursor-pointer transition-colors duration-300"
+          >
+            {t(`footer.nav.${item.key}`)}
+            <span className="absolute left-0 -bottom-0.5 h-0.5 w-full bg-white scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
+          </Link>
+        ))}
+      </nav>
+
+      {/* Divider */}
+      <div className="w-full h-px bg-neutral-700 mb-6" />
+
+      {/* Copyright */}
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-2 text-neutral-500 text-xs sm:text-sm">
+        <p>{t("footer.copyright", { year: copyrightYear })}</p>
+        <p>
+          {t("footer.developedBy")}{" "}
+          <a
+            href="https://github.com/ndourmouhammad"
+            className="text-neutral-300 hover:text-white font-medium transition-colors duration-300"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("footer.developerName")}
+          </a>
+        </p>
+      </div>
     </div>
   );
 };

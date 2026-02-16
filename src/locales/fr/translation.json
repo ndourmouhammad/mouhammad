@@ -264,9 +264,7 @@
     "nav": {
       "home": "Accueil",
       "about": "À propos",
-      "process": "Processus",
       "portfolio": "Portfolio",
-      "blog": "Blog",
       "services": "Services",
       "contact": "Contact"
     },
