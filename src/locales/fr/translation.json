@@ -94,7 +94,20 @@
         "title": "Pipeline CI/CD sur AWS",
         "description": "Projet d’expérimentation pour automatiser les étapes de build et de déploiement avec un pipeline CI/CD, afin de mieux comprendre le chemin du code jusqu’à la production.",
         "technos": "Django, concepts CI/CD, configuration de pipeline, services AWS (projet d’apprentissage)"
+      },
+      {
+        "id": 10,
+        "title": "Pipeline & Infrastructure Cloud AWS",
+        "description": "Infrastructure AWS automatisée : conteneurisation Docker + Docker Compose (Nginx, PostgreSQL), CI/CD GitHub Actions, Watchtower pour déploiements continus zero-downtime.",
+        "technos": "AWS EC2, Docker, Docker Compose, GitHub Actions, Watchtower, Linux, Nginx, PostgreSQL"
+      },
+      {
+        "id": 11,
+        "title": "J-Chat: App Chat Temps Réel",
+        "description": "Application de chat avec JavaFX, Socket pour messagerie temps réel, authentification utilisateur et UI responsive.",
+        "technos": "Java, JavaFX, Hibernate, Socket, CSS, GitHub, PostgreSQL"
       }
+
     ]
   },
   "projectCard": {

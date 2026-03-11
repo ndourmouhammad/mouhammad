@@ -1,4 +1,5 @@
 import person from "../../assets/logoo.jpg";
+import mouhammad from "../../assets/images/mouhammad.jpg";
 import cv from "../../assets/mouhammad-fullstack-cv.pdf";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDownload } from "@fortawesome/free-solid-svg-icons";
@@ -17,7 +18,7 @@ const Profile = () => {
         {/* Profile image */}
         <div className="xxl:max-w-106 w-auto h-auto xxl:max-h-126">
           <div className="max-w-106 h-117 object-fill overflow-hidden rounded-xl">
-            <img src={person} alt="Mouhammad Ndour" />
+            <img src={mouhammad} alt="Mouhammad Ndour" />
           </div>
 
           {/* Social media section */}

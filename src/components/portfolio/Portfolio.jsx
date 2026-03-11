@@ -7,6 +7,8 @@ import card4 from "../../assets/images/portfolio-images/sev.png";
 import card7 from "../../assets/images/portfolio-images/card7.jpeg";
 import card8 from "../../assets/images/portfolio-images/msb.jpeg";
 import card9 from "../../assets/images/portfolio-images/cicd.jpeg";
+import card10 from "../../assets/images/portfolio-images/cicd-aws.png";
+import card11 from "../../assets/images/portfolio-images/jchat.png";
 
 const baseProjects = [
   {
@@ -57,6 +59,20 @@ const baseProjects = [
     category: "DevOps & CI/CD",
     tags: ["DevOps & CI/CD"],
   },
+  {
+    id: 10,
+    image: card10,
+    link: "https://github.com/ndourmouhammad/CI-CD-Pipeline-AWS-Cloud-Infrastructure.git",
+    category: "DevOps & CI/CD",
+    tags: ["DevOps & CI/CD"],
+  },
+  {
+    id: 11,
+    image: card11,
+    link: "https://github.com/ndourmouhammad/J-Chat.git",
+    category: "Desktop Application",
+    tags: ["Desktop Application"],
+  }
 ];
 
 const technicalCategories = [

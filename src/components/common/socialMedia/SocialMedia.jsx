@@ -9,10 +9,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const socialIcons = [
   { icon: faGithub, link: "https://github.com/ndourmouhammad/" },
-  { icon: faInstagram, link: "https://www.instagram.com/mouhammad_0008/" },
+  // { icon: faInstagram, link: "https://www.instagram.com/mouhammad_0008/" },
   { icon: faLinkedin, link: "https://www.linkedin.com/in/mouhammad-ndour-20aa0120b/" },
-  { icon: faXTwitter, link: "https://x.com/mouhammad_0150" },
-  { icon: faWhatsapp, link: "https://wa.me/+221781033501" },
+  // { icon: faXTwitter, link: "https://x.com/mouudl" },
+  { icon: faWhatsapp, link: "https://wa.me/+221764877485" },
 ];
 
 const SocialMedia = ({ variant = "default" }) => {
