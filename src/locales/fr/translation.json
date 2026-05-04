@@ -73,9 +73,9 @@
       },
       {
         "id": 5,
-        "title": "Sénégal en Vue – API Backend",
-        "description": "API REST pour la plateforme, gérant l’authentification, les modèles de données et la communication avec le frontend.",
-        "technos": "Laravel, JWT, Insomnia, Swagger, Gmail, Git, GitHub"
+        "title": "Kaay Entreprendre – Application Full Stack",
+        "description": "Application full stack pour une startup, gérant l’authentification, les modèles de données et la communication avec le frontend.",
+        "technos": "Spring Boot, Angular, PWA, TailwindCSS, Git, GitHub, AWS (déploiement), Docker, Git, GitHub, MySQL"
       },
       {
         "id": 7,

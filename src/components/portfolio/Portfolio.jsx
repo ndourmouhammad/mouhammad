@@ -4,6 +4,7 @@ import Projects from "./Projects";
 import card1 from "../../assets/images/portfolio-images/logo-icone.svg";
 import card2 from "../../assets/images/portfolio-images/gsmthienty.png";
 import card4 from "../../assets/images/portfolio-images/sev.png";
+import card5 from "../../assets/images/portfolio-images/Logo.png";
 import card7 from "../../assets/images/portfolio-images/card7.jpeg";
 import card8 from "../../assets/images/portfolio-images/msb.jpeg";
 import card9 from "../../assets/images/portfolio-images/cicd.jpeg";
@@ -33,10 +34,10 @@ const baseProjects = [
   },
   {
     id: 5,
-    image: card4,
-    link: "https://github.com/ndourmouhammad/Senegal-en-vue",
-    category: "Backend API",
-    tags: ["Backend API"],
+    image: card5,
+    link: "https://kaay-entreprendre.vercel.app/",
+    category: "Full Stack",
+    tags: ["Frontend App", "Backend API", "DevOps & AWS"],
   },
   {
     id: 7,
