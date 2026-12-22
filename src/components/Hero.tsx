@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { PortfolioContent } from "@/data/portfolio";
-import { DownloadIcon, MapPinIcon } from "./Icons";
+import { ArrowUpRightIcon, MapPinIcon } from "./Icons";
 
 interface HeroProps {
   content: PortfolioContent["hero"];
@@ -44,11 +44,12 @@ export function Hero({ content }: HeroProps) {
             </a>
             <a
               href="/cv.pdf"
-              download="Mouhammad-Ndour-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-primary hover:text-primary"
             >
-              <DownloadIcon className="h-4 w-4" />
               <span>{content.ctaCv}</span>
+              <ArrowUpRightIcon className="h-4 w-4" />
             </a>
           </div>
         </div>

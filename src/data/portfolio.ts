@@ -207,7 +207,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       summary:
         "Je conçois et déploie des applications web avec Spring Boot, Angular, Next.js et Laravel. Disponible pour un emploi ou des missions freelance.",
       ctaProjects: "Voir les projets",
-      ctaCv: "Télécharger le CV",
+      ctaCv: "Voir le CV",
       portraitAlt: "Portrait de Mouhammad Ndour",
     },
     projects: {
@@ -557,7 +557,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       summary:
         "I design and deploy web applications with Spring Boot, Angular, Next.js and Laravel. Available for a full-time role or freelance work.",
       ctaProjects: "View projects",
-      ctaCv: "Download CV",
+      ctaCv: "View CV",
       portraitAlt: "Portrait of Mouhammad Ndour",
     },
     projects: {
