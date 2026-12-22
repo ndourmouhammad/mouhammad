@@ -43,7 +43,7 @@ export function Contact({ content }: ContactProps) {
           {content.title}
         </h2>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {content.links.map((link) => (
             <li key={link.id}>
               <a
@@ -51,7 +51,7 @@ export function Contact({ content }: ContactProps) {
                 {...(link.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="group flex h-full items-start gap-3.5 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-primary"
+                className="group flex h-full items-center gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-primary sm:gap-3.5 sm:p-5"
               >
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
                   <ContactIcon id={link.id} />
@@ -60,10 +60,10 @@ export function Contact({ content }: ContactProps) {
                   <span className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-muted">
                     <span>{link.label}</span>
                     {link.external && (
-                      <ArrowUpRightIcon className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-primary" />
+                      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-primary" />
                     )}
                   </span>
-                  <span className="mt-1 block break-all text-sm font-medium text-fg group-hover:text-primary">
+                  <span className="mt-0.5 block text-[13px] font-medium text-fg group-hover:text-primary sm:text-sm">
                     {link.value}
                   </span>
                 </span>

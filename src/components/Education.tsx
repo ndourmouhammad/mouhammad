@@ -27,13 +27,14 @@ export function Education({ content }: EducationProps) {
               className="flex flex-col rounded-xl border border-line bg-surface p-6"
             >
               {item.logo && (
-                <div className="mb-4 flex h-12 w-16 items-center justify-center rounded-md border border-line bg-white p-1.5">
+                <div className="mb-4 flex h-12 w-24 items-center justify-center rounded-md border border-line bg-white px-2.5 py-1.5">
                   <Image
                     src={item.logo.src}
                     alt={item.logo.alt}
                     width={item.logo.width}
                     height={item.logo.height}
-                    className="max-h-full w-auto object-contain"
+                    sizes="80px"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               )}

@@ -40,13 +40,13 @@ export function Header({ locale, content }: HeaderProps) {
 
         <nav
           aria-label={content.nav.label}
-          className="hidden md:flex md:items-center md:gap-6"
+          className="hidden md:flex md:items-center md:gap-4 lg:gap-6"
         >
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-primary"
+              className="whitespace-nowrap text-sm font-medium text-muted transition-colors hover:text-primary"
             >
               {item.label}
             </a>

@@ -29,13 +29,20 @@ export function Experience({ content }: ExperienceProps) {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   {item.logo && (
-                    <div className="inline-flex h-10 w-fit items-center rounded-md border border-line bg-white px-2.5 py-1">
+                    <div
+                      className={`inline-flex h-11 w-fit shrink-0 items-center justify-center rounded-md border px-3 py-1.5 ${
+                        item.logo.surface === "dark"
+                          ? "border-[#481922] bg-[#481922] dark:border-[#e3a7b2]/35"
+                          : "border-line bg-white"
+                      }`}
+                    >
                       <Image
                         src={item.logo.src}
                         alt={item.logo.alt}
                         width={item.logo.width}
                         height={item.logo.height}
-                        className="h-6 w-auto object-contain"
+                        unoptimized={item.logo.src.endsWith(".svg")}
+                        className="h-6 w-auto max-w-[160px] object-contain"
                       />
                     </div>
                   )}

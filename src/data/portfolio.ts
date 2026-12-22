@@ -12,6 +12,7 @@ export interface FeaturedProject {
   role: string;
   technologies: string[];
   link: string;
+  linkKind: "live" | "repo";
   image?: {
     src: string;
     alt: string;
@@ -26,6 +27,7 @@ export interface OtherProject {
   description?: string;
   technologies: string[];
   link: string;
+  linkKind: "live" | "repo";
   image?: {
     src: string;
     alt: string;
@@ -45,6 +47,7 @@ export interface ExperienceItem {
     alt: string;
     width: number;
     height: number;
+    surface?: "light" | "dark";
   };
 }
 
@@ -110,10 +113,10 @@ export interface PortfolioContent {
     otherTitle: string;
     labels: {
       status: string;
-      problem: string;
       role: string;
       technologies: string;
-      viewProject: string;
+      liveSite: string;
+      sourceCode: string;
     };
     featured: FeaturedProject[];
     others: OtherProject[];
@@ -168,7 +171,7 @@ const commonContacts: Record<
     external: true,
   },
   linkedin: {
-    value: "linkedin.com/in/mouhammad-ndour-20aa0120b",
+    value: "Mouhammad Ndour",
     href: "https://www.linkedin.com/in/mouhammad-ndour-20aa0120b/",
     external: true,
   },
@@ -212,10 +215,10 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       otherTitle: "Autres projets",
       labels: {
         status: "Statut",
-        problem: "Problème",
-        role: "Rôle",
+        role: "Mon rôle",
         technologies: "Technologies",
-        viewProject: "Voir le projet",
+        liveSite: "Voir le site",
+        sourceCode: "Code source",
       },
       featured: [
         {
@@ -227,6 +230,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           role: "Choix des technos, analyse, conception, base de données, GitHub, déploiement, paiements PayTech (mode test).",
           technologies: ["PWA", "Next.js", "Supabase", "Resend", "Vercel"],
           link: "https://terangaguide.pro",
+          linkKind: "live",
         },
         {
           id: "baol-market",
@@ -237,6 +241,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           role: "Développement, déploiement, paiement avec l'API Wave.",
           technologies: ["PWA", "Next.js", "Supabase", "Vercel"],
           link: "https://www.baolmarket.boutique",
+          linkKind: "live",
         },
         {
           id: "kolisgo",
@@ -254,6 +259,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "Vercel",
           ],
           link: "https://kolisgo.vercel.app/accueil",
+          linkKind: "live",
         },
       ],
       others: [
@@ -273,6 +279,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "PostgreSQL",
           ],
           link: "https://github.com/ndourmouhammad/CI-CD-Pipeline-AWS-Cloud-Infrastructure",
+          linkKind: "repo",
           image: {
             src: "/images/projects/cicd-aws.webp",
             alt: "Aperçu du projet Infrastructure cloud AWS",
@@ -296,6 +303,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "GitHub",
           ],
           link: "https://github.com/ndourmouhammad/calculator-backend-spring",
+          linkKind: "repo",
           image: {
             src: "/images/projects/calculator-backend.webp",
             alt: "Aperçu du projet Calculator Backend",
@@ -318,6 +326,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "GitHub",
           ],
           link: "https://github.com/ndourmouhammad/mini-systeme-bancaire",
+          linkKind: "repo",
           image: {
             src: "/images/projects/mini-systeme-bancaire.webp",
             alt: "Aperçu du projet Mini système bancaire",
@@ -340,6 +349,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "PostgreSQL",
           ],
           link: "https://github.com/ndourmouhammad/J-Chat",
+          linkKind: "repo",
           image: {
             src: "/images/projects/jchat.webp",
             alt: "Aperçu du projet J-Chat",
@@ -354,6 +364,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "Développé en équipe avec Laravel, puis repris par mes soins en Spring Boot. Frontend Angular.",
           technologies: ["Laravel", "Spring Boot", "Angular"],
           link: "https://kaay-entreprendre.vercel.app",
+          linkKind: "live",
           image: {
             src: "/images/projects/kaay-entreprendre.webp",
             alt: "Logo de KaayEntreprendre",
@@ -368,6 +379,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "Application de gestion réalisée avec JEE, Spring MVC et Spring Boot.",
           technologies: ["JEE", "Spring MVC", "Spring Boot"],
           link: "https://github.com/ndourmouhammad/gestion-dahira-spring-boot",
+          linkKind: "repo",
         },
       ],
     },
@@ -381,6 +393,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           period: "Mars à novembre 2025",
           description:
             "Contribution au site de Baobab Connect, au site de l'école GSM Thienty et au démarrage de Sénégal en Vue. Analyse, UML, API REST Laravel, composants Angular et Vue.js, bases de données, Docker.",
+          logo: {
+            src: "/images/logos/baobab-connect.svg",
+            alt: "Logo Baobab Connect",
+            width: 235,
+            height: 172,
+            surface: "light",
+          },
         },
         {
           id: "codesria",
@@ -394,6 +413,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             alt: "Logo CODESRIA",
             width: 283,
             height: 54,
+            surface: "dark",
           },
         },
       ],
@@ -545,10 +565,10 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
       otherTitle: "Other Projects",
       labels: {
         status: "Status",
-        problem: "Problem",
-        role: "Role",
+        role: "My role",
         technologies: "Technologies",
-        viewProject: "View project",
+        liveSite: "Live site",
+        sourceCode: "Source code",
       },
       featured: [
         {
@@ -559,6 +579,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           role: "Tech stack selection, analysis, design, database, GitHub, deployment, PayTech payments (test mode).",
           technologies: ["PWA", "Next.js", "Supabase", "Resend", "Vercel"],
           link: "https://terangaguide.pro",
+          linkKind: "live",
         },
         {
           id: "baol-market",
@@ -569,6 +590,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           role: "Development, deployment, payment integration with the Wave API.",
           technologies: ["PWA", "Next.js", "Supabase", "Vercel"],
           link: "https://www.baolmarket.boutique",
+          linkKind: "live",
         },
         {
           id: "kolisgo",
@@ -586,6 +608,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "Vercel",
           ],
           link: "https://kolisgo.vercel.app/accueil",
+          linkKind: "live",
         },
       ],
       others: [
@@ -605,6 +628,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "PostgreSQL",
           ],
           link: "https://github.com/ndourmouhammad/CI-CD-Pipeline-AWS-Cloud-Infrastructure",
+          linkKind: "repo",
           image: {
             src: "/images/projects/cicd-aws.webp",
             alt: "Preview of AWS Cloud Infrastructure project",
@@ -628,6 +652,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "GitHub",
           ],
           link: "https://github.com/ndourmouhammad/calculator-backend-spring",
+          linkKind: "repo",
           image: {
             src: "/images/projects/calculator-backend.webp",
             alt: "Preview of Calculator Backend project",
@@ -650,6 +675,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "GitHub",
           ],
           link: "https://github.com/ndourmouhammad/mini-systeme-bancaire",
+          linkKind: "repo",
           image: {
             src: "/images/projects/mini-systeme-bancaire.webp",
             alt: "Preview of Mini Banking System project",
@@ -672,6 +698,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "PostgreSQL",
           ],
           link: "https://github.com/ndourmouhammad/J-Chat",
+          linkKind: "repo",
           image: {
             src: "/images/projects/jchat.webp",
             alt: "Preview of J-Chat project",
@@ -686,6 +713,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "Built as a team with Laravel. I later rebuilt it with Spring Boot. Angular frontend.",
           technologies: ["Laravel", "Spring Boot", "Angular"],
           link: "https://kaay-entreprendre.vercel.app",
+          linkKind: "live",
           image: {
             src: "/images/projects/kaay-entreprendre.webp",
             alt: "KaayEntreprendre logo",
@@ -700,6 +728,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             "Management application built with JEE, Spring MVC and Spring Boot.",
           technologies: ["JEE", "Spring MVC", "Spring Boot"],
           link: "https://github.com/ndourmouhammad/gestion-dahira-spring-boot",
+          linkKind: "repo",
         },
       ],
     },
@@ -713,6 +742,13 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           period: "March to November 2025",
           description:
             "Contributed to the Baobab Connect website, the GSM Thienty school website, and the initial setup of Sénégal en Vue. Analysis, UML, Laravel REST API, Angular and Vue.js components, databases, Docker.",
+          logo: {
+            src: "/images/logos/baobab-connect.svg",
+            alt: "Baobab Connect logo",
+            width: 235,
+            height: 172,
+            surface: "light",
+          },
         },
         {
           id: "codesria",
@@ -726,6 +762,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
             alt: "CODESRIA logo",
             width: 283,
             height: 54,
+            surface: "dark",
           },
         },
       ],
