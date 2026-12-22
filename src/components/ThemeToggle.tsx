@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { MoonIcon, SunIcon } from "./Icons";
 
 interface ThemeToggleProps {
@@ -8,18 +8,36 @@ interface ThemeToggleProps {
   toLightLabel: string;
 }
 
-export function ThemeToggle({ toDarkLabel, toLightLabel }: ThemeToggleProps) {
-  const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
+type ThemeSnapshot = "light" | "dark" | "unknown";
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-    setMounted(true);
-  }, []);
+function subscribeToTheme(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+}
+
+function getThemeSnapshot(): ThemeSnapshot {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): ThemeSnapshot {
+  return "unknown";
+}
+
+export function ThemeToggle({ toDarkLabel, toLightLabel }: ThemeToggleProps) {
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
+
+  const isDark = theme === "dark";
 
   const toggleTheme = () => {
     const nextDark = !isDark;
-    setIsDark(nextDark);
     document.documentElement.classList.toggle("dark", nextDark);
     try {
       localStorage.setItem("theme", nextDark ? "dark" : "light");
@@ -39,14 +57,12 @@ export function ThemeToggle({ toDarkLabel, toLightLabel }: ThemeToggleProps) {
       aria-pressed={isDark}
       className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-fg transition-colors hover:border-primary hover:text-primary"
     >
-      {mounted ? (
-        isDark ? (
-          <SunIcon className="h-4 w-4" />
-        ) : (
-          <MoonIcon className="h-4 w-4" />
-        )
-      ) : (
+      {theme === "unknown" ? (
         <span className="h-4 w-4" aria-hidden="true" />
+      ) : isDark ? (
+        <SunIcon className="h-4 w-4" />
+      ) : (
+        <MoonIcon className="h-4 w-4" />
       )}
     </button>
   );
