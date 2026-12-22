@@ -364,6 +364,8 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         {
           id: "gestion-dahira",
           name: "Gestion de dahira",
+          description:
+            "Application de gestion réalisée avec JEE, Spring MVC et Spring Boot.",
           technologies: ["JEE", "Spring MVC", "Spring Boot"],
           link: "https://github.com/ndourmouhammad/gestion-dahira-spring-boot",
         },
@@ -681,7 +683,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           id: "kaay-entreprendre",
           name: "KaayEntreprendre",
           description:
-            "Developed in a team with Laravel, then taken over by me in Spring Boot. Angular frontend.",
+            "Built as a team with Laravel. I later rebuilt it with Spring Boot. Angular frontend.",
           technologies: ["Laravel", "Spring Boot", "Angular"],
           link: "https://kaay-entreprendre.vercel.app",
           image: {
@@ -693,7 +695,9 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
         },
         {
           id: "gestion-dahira",
-          name: "Gestion de dahira",
+          name: "Dahira Management",
+          description:
+            "Management application built with JEE, Spring MVC and Spring Boot.",
           technologies: ["JEE", "Spring MVC", "Spring Boot"],
           link: "https://github.com/ndourmouhammad/gestion-dahira-spring-boot",
         },
@@ -708,7 +712,7 @@ export const portfolioData: Record<Locale, PortfolioContent> = {
           company: "Baobab Connect",
           period: "March to November 2025",
           description:
-            "Contribution to the Baobab Connect website, the GSM Thienty school website, and the initial setup of Sénégal en Vue. Analysis, UML, Laravel REST API, Angular and Vue.js components, databases, Docker.",
+            "Contributed to the Baobab Connect website, the GSM Thienty school website, and the initial setup of Sénégal en Vue. Analysis, UML, Laravel REST API, Angular and Vue.js components, databases, Docker.",
         },
         {
           id: "codesria",
