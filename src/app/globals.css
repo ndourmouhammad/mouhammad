@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-work-sans), "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: var(--brand);
+  --color-primary-hover: var(--brand-hover);
+  --color-primary-soft: var(--brand-soft);
+  --color-bg: var(--surface);
+  --color-surface: var(--surface-card);
+  --color-surface-muted: var(--surface-muted);
+  --color-fg: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-color);
+}
+
+:root {
+  color-scheme: light;
+  --brand: #481922;
+  --brand-hover: #64212e;
+  --brand-soft: #f6ecee;
+  --surface: #fafafa;
+  --surface-card: #ffffff;
+  --surface-muted: #f2f1f1;
+  --text-main: #181415;
+  --text-muted: #524a4c;
+  --border-color: #e4dedf;
+}
+
+.dark {
+  color-scheme: dark;
+  --brand: #e3a7b2;
+  --brand-hover: #f0c2ca;
+  --brand-soft: #2e151a;
+  --surface: #0f0b0c;
+  --surface-card: #181214;
+  --surface-muted: #21191b;
+  --text-main: #f5f2f2;
+  --text-muted: #b8adb0;
+  --border-color: #322629;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
